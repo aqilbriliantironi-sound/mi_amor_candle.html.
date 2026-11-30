@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17050b">
+<title>Mi Amor — Surat Cinta</title>
+<style>
+:root{--pink:#ff1686;--gold:#e9a33c;--letter-love:340px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:#fff;background:#090307}
+body{overflow-x:hidden}
+.scene{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#5b160f 0,#26090d 38%,#080306 78%);display:flex;flex-direction:column;align-items:center;padding:26px 14px 32px;gap:24px}
+.bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(circle at 8% 15%,#ff168633 0 2px,transparent 4px),radial-gradient(circle at 90% 26%,#ff168655 0 3px,transparent 6px),radial-gradient(circle at 17% 76%,#ff168644 0 4px,transparent 8px),radial-gradient(circle at 83% 83%,#ff168644 0 2px,transparent 6px)}
+.bokeh span{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);border-radius:50%;background:#ff1686;opacity:.4;filter:blur(3px);animation:float var(--t) ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-28px) scale(1.5);opacity:.8}}
+.heart{position:absolute;color:#ff3c83;opacity:.65;font-family:Arial;animation:rise 7s linear infinite;pointer-events:none;text-shadow:0 0 12px #ff2a70}
+@keyframes rise{0%{transform:translateY(40px) scale(.7);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) scale(1.3) rotate(20deg);opacity:0}}
+.letter{z-index:2;position:relative;width:min(94vw,520px);min-height:210px;padding:22px 25px 30px;border-radius:8px;background:linear-gradient(135deg,#e2c79b,#b58a58 48%,#e5c99b);color:#432514;box-shadow:0 0 30px #ff9c4133,inset 0 0 14px #71451e66;transform:perspective(900px) rotateX(1deg)}
+.letter:before{content:"";position:absolute;inset:7px;border:1px solid #7e542e55;border-radius:5px;pointer-events:none}
+.close{position:absolute;top:13px;left:14px;border:0;border-radius:50%;width:27px;height:27px;background:#38241b99;color:#fff;font:20px Arial;cursor:pointer}
+.letter h1{text-align:center;font-size:clamp(26px,6vw,36px);font-style:italic;font-weight:normal;margin:0 0 15px}
+.message{font-size:clamp(14px,3.4vw,19px);line-height:1.65;font-style:italic;min-height:100px}
+.message .warm{color:#8e2c18;font-weight:bold}
+.signature{text-align:right;font-size:17px;font-style:italic;margin-top:8px}
+.mini-heart{position:absolute;right:23px;bottom:19px;background:#8f1728;color:white;border:2px solid #d66c54;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;box-shadow:0 0 12px #ff344a88}
+.candle-stage{z-index:1;position:relative;width:min(90vw,440px);height:310px;display:flex;align-items:flex-end;justify-content:center;margin-top:-4px}
+.wall-line{position:absolute;bottom:70px;left:-8vw;width:116vw;height:2px;background:linear-gradient(90deg,transparent,#3d1b17,#6b3926,#170a0a,transparent);box-shadow:0 0 8px #d56c2a22}
+.glow{position:absolute;bottom:83px;width:260px;height:230px;background:radial-gradient(ellipse,#ff8a20a8 0, #ff4c1430 33%,transparent 70%);filter:blur(10px);animation:glow 2.4s infinite alternate}
+@keyframes glow{from{opacity:.55;transform:scale(.88)}to{opacity:1;transform:scale(1.08)}}
+.candle{position:relative;width:112px;height:150px;margin-bottom:34px;border-radius:22px 22px 13px 13px;background:linear-gradient(90deg,#71350b,#d98a22 17%,#ffcf65 37%,#b96811 62%,#6d3108);box-shadow:inset 8px 0 13px #fff3a133,inset -9px 0 14px #3d160b88,0 8px 12px #0009;transition:height .7s}
+.candle:before{content:"";position:absolute;top:-7px;left:0;width:100%;height:18px;border-radius:50%;background:linear-gradient(#f9c65b,#9b4f0c);box-shadow:inset 0 3px 4px #ffeb9c}
+.drip{position:absolute;top:1px;width:9px;background:linear-gradient(90deg,#d98b24,#ffdc7b,#b76a12);border-radius:0 0 8px 8px;box-shadow:0 2px 3px #6d310866;animation:drip 4s ease-in-out infinite alternate}
+.drip:nth-child(1){left:13px;height:43px}.drip:nth-child(2){left:29px;height:72px;animation-delay:-1s}.drip:nth-child(3){left:49px;height:33px;animation-delay:-2s}.drip:nth-child(4){left:70px;height:59px;animation-delay:-.6s}.drip:nth-child(5){left:89px;height:39px;animation-delay:-1.5s}
+@keyframes drip{to{transform:scaleY(1.12);transform-origin:top}}
+.flame{position:absolute;z-index:3;left:50%;top:-111px;transform:translateX(-50%);width:26px;height:105px;border-radius:55% 55% 45% 45%;background:linear-gradient(to top,#ff6a00 0%,#ffb21e 30%,#fff9ce 68%,#fff 100%);filter:drop-shadow(0 0 8px #ffb52c) drop-shadow(0 0 22px #ff7a00);transform-origin:50% 100%;animation:flicker .13s infinite alternate}
+.flame:after{content:"";position:absolute;bottom:0;left:7px;width:12px;height:56px;border-radius:50%;background:#fffce1;filter:blur(1px)}
+@keyframes flicker{from{rotate:-3deg;scale:.96 1}to{rotate:3deg;scale:1.04 .94}}
+.wick{position:absolute;top:-13px;left:50%;width:4px;height:16px;background:#392015;transform:translateX(-50%);z-index:2}
+.base{position:absolute;bottom:26px;width:185px;height:28px;border-radius:50%;background:linear-gradient(#e6a33a,#60300e);box-shadow:0 0 0 5px #b9781d55,0 0 18px #ff9a2c44}
+.candle.off{height:22px;opacity:.7}.candle.off .flame{opacity:0}.candle.off .wick{height:7px}
+.controls{position:absolute;bottom:0;display:flex;gap:10px;z-index:5}
+button{cursor:pointer}
+.control{border:1px solid #ffc36b88;background:#220b0bcc;color:#ffe2a5;border-radius:22px;padding:9px 15px;font:13px Arial;backdrop-filter:blur(5px)}
+.code-card{z-index:2;width:min(94vw,520px);border-radius:24px;background:#001725f5;padding:23px 22px 24px;box-shadow:0 12px 32px #0008;border:1px solid #0a2a3a}
+.code-head{display:flex;align-items:center;gap:6px;border-bottom:1px solid #27414d;padding-bottom:17px;margin-bottom:14px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}.red{background:#ff5365}.yellow{background:#ffd74b}.green{background:#6bdb55}
+.filename{margin-left:auto;color:#c3d2da;font:12px monospace}
+.code{font:clamp(12px,3.5vw,16px)/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;color:#e1edf4;overflow-wrap:anywhere}
+.ln{color:#516879;display:inline-block;width:23px}.selector{color:#f3d64d}.prop{color:#e2efff}.val{color:#f27d91}.str{color:#76d99d}.num{color:#ffb35e}
+.footer{z-index:2;color:#f6b6d0;text-align:center;font:12px Arial;opacity:.8}
+@media(min-width:700px){.scene{padding-top:45px;gap:28px}.letter{min-height:245px;padding:28px 34px}.candle-stage{height:340px}.candle{transform:scale(1.1);transform-origin:bottom}.code-card{padding:28px 32px}}
+</style>
+</head>
+<body>
+<div class="bokeh" id="bokeh"></div>
+<main class="scene">
+  <section class="letter" id="letter">
+    <button class="close" id="closeLetter" aria-label="Sembunyikan surat">×</button>
+    <h1>Mi amor,</h1>
+    <div class="message" id="message"></div>
+    <div class="signature" id="signature"></div>
+    <div class="mini-heart">♥</div>
+  </section>
+  <section class="candle-stage" aria-label="Lilin romantis">
+    <div class="wall-line"></div><div class="glow" id="glow"></div>
+    <div class="base"></div>
+    <div class="candle" id="candle">
+      <span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span>
+      <div class="wick"></div><div class="flame"></div>
+    </div>
+    <div class="controls">
+      <button class="control" id="toggleFlame">Padamkan lilin</button>
+      <button class="control" id="toggleLetter">Sembunyikan surat</button>
+      <button class="control" id="replay">Ulang animasi</button>
+    </div>
+  </section>
+  <section class="code-card">
+    <div class="code-head"><i class="dot red"></i><i class="dot yellow"></i><i class="dot green"></i><span class="filename">Style.css</span></div>
+    <div class="code"><span class="ln">1</span><span class="selector">.Love_You</span> {
+<span class="ln">2</span>  <span class="prop">position</span>: <span class="val">absolute</span>;
+<span class="ln">3</span>  <span class="prop">width</span>: <span class="num">90%</span>;
+<span class="ln">4</span>  <span class="prop">font-size</span>: <span class="num">2rem</span>;
+<span class="ln">5</span>  <span class="prop">font-family</span>: <span class="str">"Te Amo"</span>;
+<span class="ln">6</span>  <span class="prop">height</span>: <span class="str">var(--letter-love)</span>;
+<span class="ln">7</span>  <span class="prop">transform</span>: <span class="val">translateX(-50%)</span>;
+<span class="ln">8</span>  <span class="prop">animation</span>: <span class="str">love 4s infinite</span>;
+<span class="ln">9</span>  <span class="prop">color</span>: <span class="str">#ffe0a6</span>;
+<span class="ln">10</span> }</div>
+  </section>
+  <div class="footer">Dibuat dengan ♥ untuk seseorang yang istimewa</div>
+</main>
+<script>
+const bokeh=document.getElementById('bokeh');
+for(let i=0;i<32;i++){const s=document.createElement('span');s.style.setProperty('--s',(3+Math.random()*13)+'px');s.style.setProperty('--x',Math.random()*100+'%');s.style.setProperty('--y',Math.random()*100+'%');s.style.setProperty('--t',(2+Math.random()*5)+'s');bokeh.appendChild(s)}
+for(let i=0;i<15;i++){const h=document.createElement('div');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'%';h.style.bottom=(-10-Math.random()*60)+'px';h.style.animationDelay=(-Math.random()*8)+'s';h.style.animationDuration=(5+Math.random()*7)+'s';h.style.fontSize=(10+Math.random()*18)+'px';document.querySelector('.scene').appendChild(h)}
+const fullText='En medio de la oscuridad, besó una sola chispa cuya luz hizo que la noche pareciera menos fría. A veces, un pequeño gesto puede iluminar todo el universo. Quiero que recuerdes que siempre habrá una luz para ti.';
+const message=document.getElementById('message'),signature=document.getElementById('signature');
+let typingTimer;
+function typeLetter(){clearInterval(typingTimer);message.innerHTML='';signature.textContent='';let i=0;typingTimer=setInterval(()=>{if(i>=fullText.length){clearInterval(typingTimer);signature.textContent='Siempre contigo ♥';return}let ch=fullText[i++];message.append(document.createTextNode(ch));if(i===70){const span=document.createElement('span');span.className='warm';span.textContent='';message.appendChild(span)}},45)}
+typeLetter();
+const candle=document.getElementById('candle'),glow=document.getElementById('glow');
+document.getElementById('toggleFlame').onclick=()=>{candle.classList.toggle('off');const off=candle.classList.contains('off');glow.style.opacity=off?'0.08':'1';document.getElementById('toggleFlame').textContent=off?'Nyalakan lilin':'Padamkan lilin'};
+document.getElementById('toggleLetter').onclick=()=>{const l=document.getElementById('letter');l.hidden=!l.hidden;document.getElementById('toggleLetter').textContent=l.hidden?'Tampilkan surat':'Sembunyikan surat'};
+document.getElementById('closeLetter').onclick=()=>{document.getElementById('letter').hidden=true;document.getElementById('toggleLetter').textContent='Tampilkan surat'};
+document.getElementById('replay').onclick=()=>{typeLetter();candle.classList.remove('off');glow.style.opacity='1';document.getElementById('toggleFlame').textContent='Padamkan lilin'};
+</script>
+</body>
+</html>
